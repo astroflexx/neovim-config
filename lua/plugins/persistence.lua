@@ -29,5 +29,13 @@ return {
         end)
       end,
     })
+
+    -- restore the tabs in bufferline order, not buffer-number order
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "PersistenceSavePost",
+      callback = function()
+        require("core.session_order").apply()
+      end,
+    })
   end,
 }

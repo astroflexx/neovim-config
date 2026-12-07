@@ -70,6 +70,7 @@ function M.save()
   end)
   pcall(function()
     require("persistence").save()
+    require("core.session_order").apply() -- save() skips PersistenceSavePost
   end)
 end
 
